@@ -1,7 +1,7 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { games } from '../types/game';
 import { Button } from '../components/ui/button';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { Snake } from '../games/Snake';
 import { Tetris } from '../games/Tetris';
 import { Breakout } from '../games/Breakout';
@@ -37,23 +37,45 @@ export default function GamePage() {
     );
   }
 
-  const GameComponent = gameComponents[game.component];
+  const GameComponent = game.component ? gameComponents[game.component] : null;
 
   return (
     <div className="min-h-screen bg-background p-4">
       <div className="max-w-7xl mx-auto">
-        <div className="mb-6">
+        <div className="mb-6 flex items-center justify-between">
           <Button variant="outline" onClick={() => navigate('/')}>
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back to Games
           </Button>
+          {game.url && (
+            <Button variant="outline" asChild>
+              <a href={game.url} target="_blank" rel="noopener noreferrer">
+                <ExternalLink className="mr-2 h-4 w-4" />
+                Open in New Tab
+              </a>
+            </Button>
+          )}
         </div>
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-foreground mb-2">{game.title}</h1>
           <p className="text-muted-foreground">{game.description}</p>
         </div>
-        <div className="bg-card border-2 border-border rounded-xl p-4 shadow-2xl">
-          {GameComponent ? <GameComponent /> : <div>Game component not found</div>}
+        <div className="bg-card border-2 border-border rounded-xl overflow-hidden shadow-2xl">
+          {game.url ? (
+            <iframe
+              src={game.url}
+              className="w-full h-[600px] md:h-[700px] lg:h-[800px]"
+              title={game.title}
+              allowFullScreen
+              allow="fullscreen; gamepad; microphone; camera"
+            />
+          ) : GameComponent ? (
+            <div className="p-4">
+              <GameComponent />
+            </div>
+          ) : (
+            <div className="p-4">Game not available</div>
+          )}
         </div>
       </div>
     </div>

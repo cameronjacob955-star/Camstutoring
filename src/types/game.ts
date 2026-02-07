@@ -4,7 +4,8 @@ export interface Game {
   description: string;
   category: string;
   icon: string;
-  component: string;
+  component?: string;
+  url?: string;
 }
 
 export const games: Game[] = [
@@ -55,5 +56,14 @@ export const games: Game[] = [
     category: 'Puzzle',
     icon: 'grid3x3',
     component: 'Game2048'
-  }
+  },
+  // ADD YOUR OWN GAMES HERE - Example format:
+  // {
+  //   id: 'your-game-id',
+  //   title: 'Your Game Title',
+  //   description: 'Description of your game',
+  //   category: 'Arcade', // or 'Puzzle', 'Sports', 'Action', etc.
+  //   icon: 'gamepad', // any lucide-react icon name
+  //   url: 'https://example.com/your-game-url'
+  // },
 ];
