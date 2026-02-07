@@ -57,6 +57,14 @@ export const games: Game[] = [
     icon: 'grid3x3',
     component: 'Game2048'
   },
+  {
+    id: 'roblox',
+    title: 'Roblox',
+    description: 'Play Roblox games online',
+    category: 'Action',
+    icon: 'box',
+    url: 'https://frogiesarcade.net/algebra.html'
+  },
   // ADD YOUR OWN GAMES HERE - Example format:
   // {
   //   id: 'your-game-id',
